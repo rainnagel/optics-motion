@@ -1,0 +1,74 @@
+
+#stage{--ground:#fafaf5;--ink:#173a33;--dim:#536c60;--main:#087d74;--accent:#a97725;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+#app{background:#162a24!important}#world{width:1920px;height:1080px;transform:none!important;opacity:1!important;}
+#world>.dk-frame{display:none;transform:scale(1.2)!important;transform-origin:0 0!important;left:0!important;top:0!important;overflow:hidden;border:0!important;border-radius:0!important}
+#world>.dk-frame.live{display:block}#world>.dk-links{display:none}
+.optic-sheet{position:absolute;inset:0;width:1600px;height:900px;overflow:hidden;color:#15352f;background:#fbfbf5;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;box-sizing:border-box;transform-origin:0 0}
+.optic-sheet *{box-sizing:border-box}.optic-sheet h1,.optic-sheet h2,.optic-sheet h3,.optic-sheet p{margin:0}.optic-copy{will-change:transform,filter}
+.optic-top{position:absolute;left:77px;top:48px;right:78px;display:flex;align-items:center;justify-content:space-between;color:#507166;font-size:21px;font-weight:600;letter-spacing:.04em}.optic-top b,.optic-folio b{color:#077467}
+.optic-title{position:absolute;top:105px;left:75px;right:70px;font-weight:750;font-size:52px;line-height:1.3;letter-spacing:-1.5px;color:#163b33}.optic-sub{position:absolute;top:196px;left:78px;right:66px;font-size:25px;line-height:1.48;color:#466257}
+.optic-exhibit{position:absolute;left:66px;top:278px;width:865px;height:519px;border-radius:14px;background:#e9f0e8;overflow:hidden}
+.optic-exhibit>svg{display:block;width:100%;height:100%}.optic-annotations{position:absolute;left:978px;right:65px;top:274px;bottom:99px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.optic-annotations h3{font-size:30px;line-height:1.32;color:#153e33;margin:0 0 9px;font-weight:700}.optic-annotations p{font-size:24px;line-height:1.52;color:#39574d;overflow-wrap:break-word}
+.optic-sheet.reverse .optic-exhibit{left:666px}.optic-sheet.reverse .optic-annotations{left:78px;right:auto;width:540px}
+.optic-folio{position:absolute;bottom:33px;left:78px;right:77px;display:flex;justify-content:space-between;align-items:center;color:#61776c;font-size:16px;letter-spacing:.02em}.optic-folio .page-no{font-family:Consolas,monospace;font-size:20px}
+.optic-sheet.bookend .optic-exhibit{left:801px;top:0;width:799px;height:900px;border-radius:0;display:flex;justify-content:center;align-items:center;background:#e6eee5}
+.optic-sheet.bookend .optic-exhibit>svg{width:112%;max-width:none;flex:none;height:auto;aspect-ratio:5/3}.bookend .optic-top{right:850px}.bookend .optic-title{top:165px;width:742px;font-size:80px;line-height:1.16;letter-spacing:-3px}.bookend .optic-sub{left:78px;top:403px;width:649px;font-size:26px;line-height:1.65}
+.contents{position:absolute;left:78px;bottom:78px;width:651px;border-top:2px solid #c0d0c3;padding-top:18px}.contents h3{font-size:23px;color:#08786c;margin-bottom:14px}.chapters{display:grid;grid-template-columns:1fr 1.12fr;column-gap:20px;row-gap:12px}.chapters>div{display:flex;flex-direction:column;gap:3px}.chapters strong{font-size:27px}.chapters span{font-size:21px;color:#4b6659}
+.bookend .optic-folio{left:79px;right:841px;bottom:23px;font-size:16px}.closing .optic-title{font-size:68px;top:352px;line-height:1.3}.closing .optic-sub{top:465px;font-size:42px;color:#087d74}
+#optic-carrier{position:absolute;left:0;top:0;width:1600px;height:900px;transform:scale(1.2);transform-origin:0 0;z-index:12;pointer-events:none;overflow:hidden}
+
+
+
+.optic-sheet .optic-top,.optic-sheet .optic-title,.optic-sheet .optic-sub,.optic-annotations h3,.optic-annotations p,.optic-sheet .optic-folio,.optic-sheet .chapters>div,.optic-sheet .contents h3{clip-path:inset(var(--type-cut,0%) 0 0 0)}
+
+html,body{margin:0;height:100%;overflow:hidden;font:16px system-ui,sans-serif}
+body{grid-template-columns:minmax(0,1fr);--paper:#fbfbf5;--ink:#163b33;--accent:#076e61;background:#132d27;display:grid;grid-template-rows:minmax(0,1fr) auto}
+main{display:grid;place-items:center;overflow:hidden;touch-action:pan-y pinch-zoom}
+#frame{position:relative;overflow:hidden}
+#stage,.dk-frame{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0}
+#stage{width:1920px;height:1080px}
+::selection{color:white;background:var(--accent)}
+nav{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px max(8px,env(safe-area-inset-bottom));color:var(--ink);background:#eff4ee;border-top:1px solid #d6e1da}
+button,select{box-sizing:border-box;font:inherit;color:inherit;background:none;border:0;border-radius:13px;cursor:pointer;height:44px}
+button{width:44px;flex:none;padding:11px}
+button svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+select{width:min(38vw,385px);text-overflow:ellipsis;min-width:0;padding:0 12px;background:#dfeae2;border-right:10px solid transparent}
+output{font-variant-numeric:tabular-nums;margin-right:20px;font-weight:550}
+button:hover,select:hover{background-color:#cedeD4}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #bc7926;outline-offset:1px}
+#next{background:var(--accent);color:white}
+#next:hover{background:#065748}
+@media(prefers-color-scheme:dark){
+  nav{background:#132d27;color:#ecf6f0;border-color:#284941;color-scheme:dark}
+  select{background:#23463d}
+  button:hover,select:hover{background-color:#33564c}
+  #next{background:#b6e9d5;color:#13332b}
+  #next:hover{background:#def5ed}
+}
+@media(max-width:720px),(max-height:480px){
+  output{display:none}nav{gap:3px;padding:5px 6px max(5px,env(safe-area-inset-bottom))}
+  select{flex:1;padding:0 6px;border-right:4px solid transparent}
+}
+@media(max-width:850px) and (orientation:portrait){
+  main{display:block;overflow-y:auto;background:var(--paper);scrollbar-color:#82a897 var(--paper)}
+  #frame,#stage,#world,#world>.dk-frame,.optic-sheet{
+    position:relative;width:100%!important;height:auto!important;transform:none!important;overflow:visible
+  }
+  .optic-sheet{display:flex;flex-direction:column;gap:18px;padding:clamp(20px,5vw,44px)}
+  .optic-sheet.optic-sheet :is(.optic-top,.optic-title,.optic-sub,.optic-exhibit,.optic-annotations,.contents,.optic-folio){
+    position:static;width:100%;height:auto;letter-spacing:normal
+  }
+  .optic-sheet .optic-top{font-size:.85rem}
+  .optic-sheet:not(.bookend) .optic-title{font-size:clamp(1.5rem,6.2vw,2.5rem)}
+  .optic-sheet .optic-title{font-size:clamp(1.65rem,6vw,2.5rem);line-height:1.25;text-wrap:pretty}
+  .optic-sheet .optic-sub,.optic-sheet .optic-annotations p{font-size:1.04rem;line-height:1.65}
+  .optic-sheet .optic-exhibit{order:1;aspect-ratio:5/3;border-radius:14px}
+  .optic-sheet.bookend .optic-exhibit>svg{width:100%}
+  .optic-sheet .optic-annotations,.optic-sheet .contents{order:2;gap:20px}
+  .optic-sheet .optic-annotations h3,.contents h3{font-size:1.15rem;margin-bottom:4px}
+  .chapters strong,.chapters span{font-size:1rem}
+  .optic-sheet .optic-folio,.optic-sheet .optic-folio .page-no{order:3;font-size:.8rem}
+}
+@media(orientation:landscape){:fullscreen nav{display:none}:fullscreen body{grid-template-rows:1fr}}
